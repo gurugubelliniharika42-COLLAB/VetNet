@@ -7,7 +7,8 @@
     "@media (max-width:640px){.brand .brandLogo{height:34px}}" +
     "@media print{" +
     "#printArea .pSpT{height:31mm!important}" +
-    "#printArea .pHead{top:6mm!important;align-items:center!important;padding-bottom:2mm!important}" +
+    "#printArea .pHead{top:6mm!important;align-items:center!important;padding-bottom:2mm!important;grid-template-columns:1fr auto!important}" +
+    "#printArea .pHead .pq1{display:none!important}" +
     "#printArea .pHead .pLogo{height:17mm;width:auto;display:block}" +
     "#printArea .pHead .pr{font:600 10pt 'Segoe UI',Calibri,Arial,sans-serif!important;color:#1f4d3a!important}" +
     "#printArea .cvLogo{width:42mm;height:auto;display:block;margin:0 0 8mm}" +
