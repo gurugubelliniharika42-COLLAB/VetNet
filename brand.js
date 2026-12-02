@@ -37,6 +37,18 @@
     };
     window.doPrint.__brand = true;
     var pre = new Image(); pre.src = LOGO;
+    /* phones start printing at once: wait until the logo pictures are loaded and decoded */
+    var realPrint = window.print;
+    window.print = function () {
+      var self = this, args = arguments, fired = false;
+      function go() { if (fired) return; fired = true; realPrint.apply(self, args); }
+      var imgs = [].slice.call(document.querySelectorAll("#printArea img"));
+      if (!imgs.length) { go(); return; }
+      setTimeout(go, 3000);
+      Promise.all(imgs.map(function (i) {
+        return (i.decode ? i.decode() : Promise.resolve()).catch(function () {});
+      })).then(function () { requestAnimationFrame(function () { setTimeout(go, 50); }); });
+    };
   }
   navLogo(); patchPrint();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { navLogo(); patchPrint(); });
