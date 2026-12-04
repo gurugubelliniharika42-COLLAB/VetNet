@@ -13,6 +13,8 @@
     "#dlSheet h3{margin:12px 0 4px;font:400 1.5rem/1.2 var(--f-head,Georgia,serif)}" +
     "#dlSheet p,#dlSheet li{color:var(--muted,#556);line-height:1.5;font-size:.95rem}" +
     "#dlSheet ol{padding-left:20px;margin:10px 0 16px}" +
+    "@media (min-width:861px){#dlSheet{align-items:flex-start;justify-content:flex-end;background:rgba(0,0,0,.35)}#dlSheet .b{width:380px;max-width:calc(100% - 24px);border-radius:18px;margin:14px 16px 0 0;padding:20px;position:relative;box-shadow:0 24px 50px -12px rgba(0,0,0,.6)}#dlSheet .b:before{content:'';position:absolute;top:-8px;right:92px;width:16px;height:16px;background:var(--card,#fff);transform:rotate(45deg);border-radius:3px}#dlSheet .hint{display:block!important}}" +
+    "#dlSheet .hint{display:none;margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(68,105,58,.14);font-weight:600;font-size:.92rem;color:var(--ink,#111)}" +
     "#dlSheet button{width:100%;min-height:48px;border:0;border-radius:14px;background:var(--accent,#44693a);color:#fff;font:700 1rem var(--f-ui,system-ui);cursor:pointer}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -23,10 +25,12 @@
   function guide() {
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
     sheet = document.createElement("div"); sheet.id = "dlSheet";
-    sheet.innerHTML = '<div class="b"><img src="icon-192.png" alt=""><h3>Install VetNet</h3><p>Add VetNet to your home screen. It opens like an app, even without internet.</p><ol>' +
-      (ios ? "<li>Tap the <b>Share</b> button in Safari.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li>"
-           : "<li>Open the browser menu (<b>⋮</b> on phones, the install icon in the address bar on a laptop).</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b>.</li>") +
-      '</ol><button type="button">Got it</button></div>';
+    var desk = window.matchMedia("(min-width:861px)").matches;
+    sheet.innerHTML = '<div class="b"><img src="icon-192.png" alt=""><h3>Install VetNet</h3><p>Add VetNet as an app. It opens in its own window, even without internet.</p>' +
+      (ios ? "<ol><li>Tap the <b>Share</b> button in Safari.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>"
+       : desk ? '<div class="hint">&#8599;&nbsp; Click the <b>install icon</b> at the right end of the address bar (top right), then press <b>Install</b>.</div><p>No icon there? Open the browser menu (&#8942;) and choose <b>Install VetNet</b> or <b>Apps &rarr; Install this site as an app</b>.</p>'
+       : "<ol><li>Tap the <b>&#8942;</b> menu in Chrome (top right).</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b>.</li></ol>") +
+      '<button type="button">Got it</button></div>';
     sheet.addEventListener("click", function (e) { if (e.target === sheet || e.target.tagName === "BUTTON") close(); });
     document.body.appendChild(sheet);
   }
