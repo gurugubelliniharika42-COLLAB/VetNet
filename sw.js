@@ -1,10 +1,10 @@
 /* VetNet service worker: lets the site open without internet after the first visit.
    Strategy: network first (so your new pushes always show up), cache as the backup.
    To force everyone to refresh everything, change VERSION below. */
-var VERSION = "vetnet-v4";
+var VERSION = "vetnet-v7";
 var CORE = ["./", "index.html", "style.css", "comfort.css", "feedback.css", "welcome.css", "exam.css", "skeleton.css", "search.css",
   "comfort-boot.js", "script.js", "safety.js", "feedback-data.js", "comfort.js", "feedback.js", "welcome.js", "exam.js",
-  "diagrams-data.js", "skeleton.js", "search.js", "pwa.js", "brand.js", "logo.png", "mobilenav.js", "install.js", "desknav.js", "mcq-fix.js", "mcq-options.js", "mcq-explain.js", "revise.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+  "diagrams-data.js", "skeleton.js", "search.js", "pwa.js", "splash.js", "brand.js", "logo.png", "logo-print.png", "mobilenav.js", "install.js", "desknav.js", "mcq-fix.js", "mcq-options.js", "mcq-explain.js", "revise.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) {
