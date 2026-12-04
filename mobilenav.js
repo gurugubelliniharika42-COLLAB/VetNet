@@ -68,7 +68,24 @@
     more.addEventListener("click", function (e) { if (e.target.closest(".x") || e.target.closest("a")) closeMore(); });
     document.body.appendChild(more); document.documentElement.style.overflow = "hidden";
   }
+
+  /* quick light/dark toggle on the top-bar ◐ button (works with the Comfort settings) */
+  function wireTheme() {
+    var b = document.getElementById("themeBtn"); if (!b) return;
+    b.setAttribute("aria-label", "Switch dark / light"); b.title = "Dark / light";
+    b.addEventListener("click", function (e) {
+      e.stopImmediatePropagation();
+      var C = window.VetNetComfort, root = document.documentElement; if (!C) return;
+      var st = C.state(), dark = root.getAttribute("data-ct") === "dark";
+      st.theme = dark ? "comfort" : "dark";
+      try { localStorage.setItem("vetnet_comfort_v1", JSON.stringify(st)); } catch (x) {}
+      root.classList.add("cm-fade"); setTimeout(function () { root.classList.remove("cm-fade"); }, 600);
+      root.setAttribute("data-ct", st.theme);
+      var m = document.querySelector("meta[name=theme-color]"); if (m) m.content = dark ? "#dde2d2" : "#14181a";
+    }, true);
+  }
   function build() {
+    wireTheme();
     bar = document.createElement("nav"); bar.id = "mnBar"; bar.setAttribute("aria-label", "Main");
     TABS.forEach(function (t) {
       var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-k", t[0]); b.innerHTML = I[t[0]] + "<span>" + t[1] + "</span>";
