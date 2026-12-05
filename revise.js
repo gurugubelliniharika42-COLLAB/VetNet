@@ -14,9 +14,12 @@
   function bumpNew() { var m = srs._new; srs._new = (m && m[0] === today()) ? [m[0], m[1] + 1] : [today(), 1]; }
 
   var css = ".rvBar{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:.8rem 0}" +
-    ".rvBar button{flex:1 1 7rem;max-width:11rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.55rem .7rem}" +
+    ".rvBar button{flex:1 1 9rem;max-width:14rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.55rem .7rem}" +
     ".rvBar small{font-size:.72rem;opacity:.75;font-weight:400}" +
-    ".rvAgain{border-color:var(--bad,#b3402f)!important}.rvEasy{border-color:var(--good,#3b7a4a)!important}" +
+    ".rvAgain{border-color:var(--bad,#b3402f)!important}.rvGot{border-color:var(--good,#3b7a4a)!important;background:var(--good,#3b7a4a)!important;color:#fff!important}" +
+    ".rvTabs{display:flex;gap:4px;padding:4px;margin:.6rem 0;background:var(--mint,#e8efe3);border-radius:12px}" +
+    ".rvTabs button{flex:1;border:0;background:none;color:inherit;font:600 .95rem/1.2 inherit;padding:.65rem .5rem;border-radius:9px;cursor:pointer}" +
+    ".rvTabs button.on{background:var(--card,#fff);box-shadow:0 1px 4px rgba(0,0,0,.18)}" +
     ".rvNum{font-size:1.7rem;font-weight:700;line-height:1}.rvRow{display:flex;gap:1.2rem;margin:.3rem 0 .7rem}" +
     ".rvRow span{display:block;font-size:.78rem;opacity:.75}.rvList{margin:.2rem 0 .7rem;padding-left:1.1rem}.rvList li{margin:.15rem 0}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -50,7 +53,7 @@
   function ensureBar() {
     var bar = $("#rvBar"); if (bar) return bar;
     bar = document.createElement("div"); bar.id = "rvBar"; bar.className = "rvBar"; bar.hidden = true;
-    bar.innerHTML = '<button class="btn ghost rvAgain" data-g="again">Again<small></small></button><button class="btn ghost" data-g="good">Good<small></small></button><button class="btn ghost rvEasy" data-g="easy">Easy<small></small></button>';
+    bar.innerHTML = '<button class="btn ghost rvAgain" data-g="again">✗ Still learning<small></small></button><button class="btn rvGot" data-g="good">✓ I knew it<small></small></button>';
     $("#flCard").insertAdjacentElement("afterend", bar);
     bar.addEventListener("click", function (e) { var b = e.target.closest("[data-g]"); if (b) rate(b.dataset.g); });
     return bar;
@@ -72,22 +75,23 @@
     if (smart && !F.deck.length) { el.textContent = "All done for now. Come back later for the next cards."; el.classList.remove("back"); $("#flCount").textContent = ""; bar.hidden = true; }
     else {
       bar.hidden = !(c && F.back);
-      if (c) { var r = srs[cid(c)], s = bar.querySelectorAll("small"); s[0].textContent = "10 min"; s[1].textContent = fmt(nextIv(r, "good")); s[2].textContent = fmt(nextIv(r, "easy")); }
+      if (c) { var r = srs[cid(c)], s = bar.querySelectorAll("small"); s[0].textContent = "see again in 10 min"; s[1].textContent = "see again in " + fmt(nextIv(r, "good")); }
       if (smart && c) $("#flCount").textContent = F.deck.length + " left · " + c.t;
     }
-    var sb = $("#flSmart"); if (sb) { var k = counts($("#flSubj").value); sb.textContent = "Smart revise (" + k.due + " due, " + k.fresh + " new)"; }
+    var sb = $("#flSmart"); if (sb) { var k = counts($("#flSubj").value); sb.textContent = "Revise today (" + (k.due + k.fresh) + ")"; sb.classList.toggle("on", smart); var bb = $("#flBrowse"); if (bb) bb.classList.toggle("on", !smart); }
+    ["#flPrev", "#flNext", "#flShuffle"].forEach(function (q) { var x = $(q); if (x) x.style.display = smart ? "none" : ""; });
   };
   var ob = window.buildDeck;
   window.buildDeck = function (s) { smart = false; ob(s); };
 
   function init() {
     var sh = $("#flShuffle"); if (!sh || $("#flSmart")) return;
-    var b = document.createElement("button"); b.id = "flSmart"; b.className = "btn"; b.textContent = "Smart revise";
-    sh.insertAdjacentElement("beforebegin", b);
-    b.addEventListener("click", buildSmart);
+    var tabs = document.createElement("div"); tabs.className = "rvTabs"; tabs.id = "flMode";
+    tabs.innerHTML = '<button type="button" id="flBrowse" class="on">All cards</button><button type="button" id="flSmart">Revise today</button>';
+    var row = $("#flSubj").parentNode; row.insertAdjacentElement("beforebegin", tabs);
+    $("#flBrowse").addEventListener("click", function () { buildDeck(false); });
+    $("#flSmart").addEventListener("click", buildSmart);
     ensureBar();
-    var h = document.createElement("p"); h.className = "meta center"; h.textContent = "Smart revise shows cards you are about to forget first. After you flip a card, tell it how it went: Again, Good or Easy.";
-    $("#flCard").parentNode.appendChild(h);
   }
 
   /* ---------- weak questions ---------- */
@@ -136,7 +140,7 @@
     var a = $("#rvDue"), b = $("#rvWeak"); if (!a) return;
     var k = counts("");
     a.innerHTML = "<h2>Revise today</h2>" + '<div class="rvRow"><div><span class="rvNum">' + k.due + "</span><span>due to review</span></div><div><span class=\"rvNum\">" + k.fresh + "</span><span>new cards</span></div></div>" +
-      '<a class="btn small" href="#flash" data-rv="1">' + (k.due + k.fresh ? "Start smart revise" : "All caught up") + "</a>";
+      '<a class="btn small" href="#flash" data-rv="1">' + (k.due + k.fresh ? "Start revising" : "All caught up") + "</a>";
     var by = {}, n = 0;
     weakKeys().forEach(function (key) { var t = key.split("|")[0]; if (T[t]) { by[t] = (by[t] || 0) + 1; n++; } });
     var top = Object.keys(by).sort(function (x, y) { return by[y] - by[x]; }).slice(0, 4);
