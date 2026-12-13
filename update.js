@@ -4,6 +4,7 @@
 (function () {
   "use strict";
   var UPDATES = [
+    { id: 2, text: "Flashcards in all 18 subjects now have a short explanation." },
     { id: 1, text: "Flashcards now explain each answer. Weak and duplicate cards removed." }
     /* next time, add above:  { id: 2, text: "Your short message here." }, */
   ];
