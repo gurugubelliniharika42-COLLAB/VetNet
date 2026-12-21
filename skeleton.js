@@ -243,58 +243,203 @@ function bezAng(p0, p1, p2, t) { var dx = 2 * (1 - t) * (p1[0] - p0[0]) + 2 * t 
       { id: "vulva", name: "Vulva", prims: [E(450, 512, 22, 12)], a: [450, 512], l: [300, 520, "m"], f: "The external opening of the genital tract. Swelling and clear mucus are signs of heat in the cow." }
     ], pins: [] };
   }
-  EXTRA.push(heartView, nephronView, cowTractView);
+  function skullView() {
+    return { id: "skull", subj: "anat", title: "Dog skull and dentition (lateral view)", vb: [900, 560], ground: -50, bones: [
+      { id: "cranium", name: "Cranium (braincase)", prims: [P("M420,140Q520,84 652,116Q726,144 720,248Q684,290 580,296L430,272Z")], a: [585, 178], l: [590, 54, "m"], f: "Formed by frontal, parietal, temporal and occipital bones. Protects the brain and houses the middle and inner ear." },
+      { id: "nasal", name: "Nasal bone", prims: [P(poly([[156, 208], [392, 166], [420, 194], [170, 232]]))], a: [286, 196], l: [280, 74, "m"], f: "Forms the roof of the nasal cavity. Long in dolichocephalic breeds (Greyhound) and short in brachycephalic breeds (Pug)." },
+      { id: "incisive", name: "Incisive bone", prims: [P(poly([[128, 224], [202, 224], [210, 268], [136, 266]]))], a: [168, 246], l: [30, 170, "s"], f: "Premaxilla bone at the tip of the upper jaw bearing the three upper incisor teeth (I1 to I3) on each side." },
+      { id: "maxilla", name: "Maxilla", prims: [P(poly([[204, 222], [430, 204], [462, 286], [212, 276]]))], a: [330, 246], l: [30, 235, "s"], f: "Forms the upper jaw and most of the hard palate. Carries the upper canine, four premolars and two molars." },
+      { id: "orbit", name: "Orbit & zygomatic arch", prims: [C(436, 208, 42), L("M468,246Q572,262 664,234", 16)], a: [555, 250], l: [870, 130, "e"], f: "The lateral orbital margin is incomplete in the dog (closed by the orbital ligament). The zygomatic arch protects the eye and attaches the masseter." },
+      { id: "bulla", name: "Tympanic bulla", prims: [E(666, 276, 30, 22)], a: [666, 276], l: [870, 220, "e"], f: "Smooth rounded ventral part of the temporal bone housing the middle ear cavity. Evaluated on radiographs for otitis media." },
+      { id: "occip", name: "Occipital condyle", prims: [E(724, 240, 14, 22)], a: [724, 240], l: [870, 285, "e"], f: "Paired condyles beside the foramen magnum that articulate with the atlas (C1) to form the 'yes' joint." },
+      { id: "mandible", name: "Mandible", prims: [P("M148,318L474,334L546,246L596,262L558,366L460,378L142,350Z")], a: [370, 356], l: [370, 480, "m"], f: "Two halves joined cranially at the mandibular symphysis. Supports the lower teeth (I3, C1, P4, M3; 42 teeth total in adult dog)." },
+      { id: "canine", name: "Canine teeth", prims: [P(poly([[192, 270], [210, 270], [202, 314]])), P(poly([[190, 326], [206, 326], [198, 284]]))], a: [200, 294], l: [30, 320, "s"], f: "Long curved grasping teeth with deep roots. Upper and lower canines interlock cleanly in a normal scissor bite." },
+      { id: "carnassial", name: "Carnassial teeth (P4/M1)", prims: [P(poly([[352, 274], [402, 274], [388, 308], [362, 306]])), P(poly([[372, 330], [422, 330], [408, 304], [382, 304]]))], a: [386, 296], l: [640, 465, "m"], f: "The largest shearing cheek teeth in carnivores: upper fourth premolar (PM4) and lower first molar (M1)." }
+    ], pins: [
+      { x: 702, y: 126, n: "External occipital protuberance", h: "Bony crest at the top back of the skull where the nuchal ligament and neck muscles attach." },
+      { x: 562, y: 248, n: "Zygomatic arch", h: "Cheekbone ridge felt clearly below the eye; landmark for ophthalmic nerve blocks." },
+      { x: 556, y: 362, n: "Angular process", h: "Caudoventral hook of the mandible felt just below the ear." }
+    ] };
+  }
+  function eyeView() {
+    return { id: "eye", subj: "surg", title: "Canine eye (sagittal section)", vb: [900, 560], ground: -50, bones: [
+      { id: "sclera", name: "Sclera", prims: [C(465, 280, 178)], a: [490, 108], l: [520, 42, "m"], f: "Tough white fibrous outer tunic giving the eye its shape and attaching the extraocular muscles." },
+      { id: "choroid", name: "Choroid & tapetum", prims: [C(465, 280, 162)], a: [575, 162], l: [870, 105, "e"], f: "Vascular pigmented middle layer. Its dorsal reflective tapetum lucidum boosts night vision and produces eye-shine." },
+      { id: "retina", name: "Retina", prims: [C(465, 280, 148)], a: [590, 222], l: [870, 185, "e"], f: "Inner neural tunic containing rod and cone photoreceptors that convert light into nerve impulses." },
+      { id: "vitreous", name: "Vitreous chamber", prims: [C(465, 280, 136)], a: [495, 290], l: [520, 515, "m"], f: "Posterior cavity filled with clear gel-like vitreous humour pressing the retina smoothly against the choroid." },
+      { id: "optic", name: "Optic disc & nerve", prims: [L("M630,304L772,332", 26), C(608, 298, 13)], a: [690, 316], l: [870, 345, "e"], f: "Exit point of retinal ganglion axons forming cranial nerve II (optic nerve). Inspected directly by ophthalmoscopy." },
+      { id: "cornea", name: "Cornea", prims: [P("M324,186Q244,280 324,374Q306,280 324,186Z")], a: [284, 280], l: [30, 250, "s"], f: "Transparent, avascular cranial continuation of the sclera providing most of the eye's refractive power. Fluorescein dye detects corneal ulcers." },
+      { id: "antcham", name: "Anterior chamber", prims: [P("M324,194Q268,280 324,366L348,354L348,206Z")], a: [314, 232], l: [30, 120, "s"], f: "Space between cornea and iris filled with clear aqueous humour. Impaired drainage at the iridocorneal angle causes glaucoma." },
+      { id: "iris", name: "Iris and pupil", prims: [L("M348,190L348,242", 14), L("M348,318L348,370", 14)], a: [348, 212], l: [30, 185, "s"], f: "Pigmented muscular diaphragm controlling pupil size (miosis via parasympathetic CN III; mydriasis via sympathetic nerves)." },
+      { id: "ciliary", name: "Ciliary body", prims: [P(poly([[348, 178], [382, 198], [372, 224], [344, 202]])), P(poly([[348, 382], [382, 362], [372, 336], [344, 358]]))], a: [368, 362], l: [30, 410, "s"], f: "Produces aqueous humour and anchors the lens suspensory ligaments (zonules) for accommodation." },
+      { id: "lens", name: "Lens", prims: [E(392, 280, 28, 56)], a: [392, 280], l: [30, 325, "s"], f: "Transparent biconvex crystalline structure behind the iris. Opacification produces cataracts; nuclear sclerosis is a normal ageing change." }
+    ], pins: [] };
+  }
+  function equineFootView() {
+    return { id: "equinefoot", subj: "surg", title: "Equine digit and hoof (sagittal section)", vb: [900, 560], ground: 514, bones: [
+      { id: "wall", name: "Hoof wall", prims: [P(poly([[280, 250], [312, 250], [244, 496], [210, 496]]))], a: [262, 366], l: [30, 355, "s"], f: "Thick keratinised epidermal shell growing downward from the coronary band (~8-10 mm/month). Bears weight without nerve endings." },
+      { id: "coronary", name: "Coronary band", prims: [E(298, 246, 22, 14, -20)], a: [298, 246], l: [30, 240, "s"], f: "Vascular papillae at the proximal border of the hoof wall (coronet) generating the tubular horn of the wall." },
+      { id: "laminae", name: "Laminar corium", prims: [L("M318,266L254,480", 9)], a: [286, 376], l: [30, 430, "s"], f: "Interlocking sensitive and insensitive laminae suspending P3 inside the hoof capsule. Inflammation here is laminitis (founder)." },
+      { id: "sole", name: "Sole", prims: [P(poly([[244, 480], [456, 474], [456, 496], [240, 496]]))], a: [340, 488], l: [290, 540, "m"], f: "Concave keratinised floor protecting the solar corium under the coffin bone." },
+      { id: "frog", name: "Frog", prims: [P(poly([[442, 464], [590, 424], [610, 466], [442, 496]]))], a: [524, 462], l: [580, 540, "m"], f: "Elastic wedge-shaped horn at the palmar/plantar foot that absorbs shock and pumps venous blood upward on weight-bearing." },
+      { id: "cushion", name: "Digital cushion", prims: [P("M436,374Q536,364 590,418L442,456Z")], a: [506, 412], l: [870, 425, "e"], f: "Fibrofatty shock-absorbing pad above the frog and behind the deep digital flexor tendon." },
+      { id: "p1", name: "Proximal phalanx (P1)", prims: [P(shaft(440, 74, 398, 224, 44, 38, 30))], a: [418, 150], l: [280, 62, "m"], f: "Long pastern bone running from the fetlock joint down to the pastern joint." },
+      { id: "p2", name: "Middle phalanx (P2)", prims: [P(shaft(392, 238, 366, 336, 38, 36, 30))], a: [380, 286], l: [870, 175, "e"], f: "Short pastern bone articulating proximally with P1 (pastern joint) and distally with P3 and the navicular bone (coffin joint)." },
+      { id: "p3", name: "Distal phalanx (P3)", prims: [P(poly([[350, 344], [412, 348], [418, 452], [274, 464]]))], a: [358, 408], l: [30, 150, "s"], f: "Coffin bone (pedal bone): spongy wedge suspended inside the hoof capsule by the laminae. Rotates or sinks in severe laminitis." },
+      { id: "navic", name: "Navicular bone", prims: [E(424, 348, 20, 11, -30)], a: [424, 348], l: [870, 260, "e"], f: "Distal sesamoid bone behind the coffin joint acting as a pulley for the deep digital flexor tendon. Site of navicular syndrome." },
+      { id: "ddft", name: "Deep digital flexor", prims: [L("M484,78L442,350L404,442", 13)], a: [460, 250], l: [870, 100, "e"], f: "Deep digital flexor tendon (DDFT) running down over the navicular bursa and inserting onto the flexor surface of P3." }
+    ], pins: [] };
+  }
+  function synapseView() {
+    return { id: "synapse", subj: "phys", title: "Chemical synapse (neuromuscular / neural)", vb: [900, 560], ground: -50, bones: [
+      { id: "myelin", name: "Myelin sheath", prims: [P(rr(394, 32, 112, 90, 16))], a: [450, 76], l: [30, 75, "s"], f: "Insulating lipid layer (Schwann cells in PNS, oligodendrocytes in CNS) speeding action potential conduction via nodes of Ranvier." },
+      { id: "terminal", name: "Axon terminal", prims: [P("M404,116L496,116Q586,216 566,276Q450,300 334,276Q314,216 404,116Z")], a: [370, 210], l: [30, 175, "s"], f: "Expanded presynaptic end of the motor/presynaptic axon that stores and releases neurotransmitter upon depolarisation." },
+      { id: "mito", name: "Mitochondria", prims: [E(404, 186, 28, 16, -20), E(498, 184, 28, 16, 22)], a: [498, 184], l: [870, 130, "e"], f: "Supply ATP required for neurotransmitter synthesis, vesicle loading, and ion-pump recovery." },
+      { id: "cachan", name: "Ca2+ channels", prims: [P(rr(334, 218, 22, 14, 4)), P(rr(544, 218, 22, 14, 4))], a: [555, 225], l: [870, 220, "e"], f: "Voltage-gated Ca2+ channels open when an action potential arrives; Ca2+ influx triggers synaptic vesicle exocytosis." },
+      { id: "vesicles", name: "Synaptic vesicles", prims: [C(422, 240, 16), C(466, 246, 16), C(446, 212, 15)], a: [446, 212], l: [30, 265, "s"], f: "Membrane sacs packed with neurotransmitter (e.g. acetylcholine at the neuromuscular junction). Botulinum toxin blocks their release." },
+      { id: "cleft", name: "Synaptic cleft", prims: [P(rr(300, 294, 300, 38, 8))], a: [450, 313], l: [870, 315, "e"], f: "Narrow extracellular gap (~20-50 nm) across which neurotransmitter diffuses by Brownian motion." },
+      { id: "postmemb", name: "Motor end-plate", prims: [P("M240,348L660,348L660,468L240,468Z")], a: [290, 412], l: [30, 420, "s"], f: "Postsynaptic muscle sarcolemma (or neuron dendrite) where excitatory or inhibitory potentials are generated." },
+      { id: "receptors", name: "Ligand-gated receptors", prims: [P(rr(376, 336, 28, 30, 6)), P(rr(436, 336, 28, 30, 6)), P(rr(496, 336, 28, 30, 6))], a: [450, 350], l: [450, 520, "m"], f: "Nicotinic ACh receptors open Na+/K+ channels upon binding two acetylcholine molecules, producing an end-plate potential." },
+      { id: "ache", name: "AChE enzyme", prims: [C(352, 314, 9), C(546, 314, 9)], a: [546, 314], l: [870, 410, "e"], f: "Acetylcholinesterase anchored in the cleft rapidly breaks down ACh to stop contraction. Organophosphates inhibit AChE." }
+    ], pins: [] };
+  }
+  function sarcomereView() {
+    return { id: "sarcomere", subj: "phys", title: "Skeletal muscle sarcomere (contractile unit)", vb: [900, 560], ground: -50, bones: [
+      { id: "aband", name: "A-band (dark)", prims: [P(rr(290, 120, 320, 310, 6))], a: [350, 140], l: [450, 44, "m"], f: "Length of the thick myosin filaments (plus overlapping actin). Remains constant in width during muscle contraction." },
+      { id: "iband", name: "I-band (light)", prims: [P(rr(140, 120, 150, 310, 6)), P(rr(610, 120, 150, 310, 6))], a: [215, 140], l: [215, 58, "m"], f: "Region containing only thin actin filaments without myosin overlap. Shortens as Z-discs pull closer during contraction." },
+      { id: "hzone", name: "H-zone", prims: [P(rr(394, 154, 112, 242, 4))], a: [425, 170], l: [685, 58, "m"], f: "Central zone of the A-band where only thick myosin exists at rest. Narrows or disappears during full contraction." },
+      { id: "zdisc", name: "Z-discs (Z-lines)", prims: [L("M140,104L140,446", 14), L("M760,104L760,446", 14)], a: [140, 280], l: [30, 275, "s"], f: "Dense structural boundaries anchoring actin and titin. One sarcomere spans strictly from one Z-disc to the next." },
+      { id: "mline", name: "M-line", prims: [L("M450,118L450,432", 10)], a: [450, 412], l: [450, 520, "m"], f: "Central structural protein bridge holding the thick myosin filaments aligned down the middle of the sarcomere." },
+      { id: "titin", name: "Titin filament", prims: [L("M146,204Q216,184 290,204", 5), L("M146,346Q216,326 290,346", 5), L("M610,204Q684,184 754,204", 5), L("M610,346Q684,326 754,346", 5)], a: [220, 336], l: [30, 360, "s"], f: "Giant elastic spring protein linking myosin to the Z-disc, centering thick filaments and providing passive elasticity." },
+      { id: "actin", name: "Actin (thin)", prims: [L("M146,162L394,162", 7), L("M146,244L394,244", 7), L("M146,312L394,312", 7), L("M146,392L394,392", 7), L("M506,162L754,162", 7), L("M506,244L754,244", 7), L("M506,312L754,312", 7), L("M506,392L754,392", 7)], a: [260, 162], l: [30, 155, "s"], f: "Helical thin filaments carrying tropomyosin and troponin. Ca2+ binding troponin-C exposes myosin binding sites." },
+      { id: "myosin", name: "Myosin (thick)", prims: [L("M290,204L610,204", 16), L("M290,278L610,278", 16), L("M290,346L610,346", 16)], a: [560, 278], l: [870, 275, "e"], f: "Bundled thick filaments whose ATPase heads pull actin inward during the sliding-filament cross-bridge cycle." },
+      { id: "xbridge", name: "Myosin cross-bridges", prims: [C(322, 186, 6), C(356, 186, 6), C(322, 224, 6), C(544, 186, 6), C(578, 186, 6), C(544, 326, 6)], a: [578, 186], l: [870, 175, "e"], f: "Globular myosin heads binding actin using ATP hydrolysis. Without ATP after death, cross-bridges stay locked (rigor mortis)." }
+    ], pins: [] };
+  }
+  function alveolusView() {
+    return { id: "alveolus", subj: "phys", title: "Pulmonary alveolus and gas exchange", vb: [900, 560], ground: -50, bones: [
+      { id: "bronch", name: "Terminal bronchiole", prims: [P(poly([[180, 120], [280, 186], [250, 232], [148, 166]]))], a: [210, 172], l: [30, 110, "s"], f: "Conducting airway delivering inspired air into the respiratory bronchioles and alveolar sacs." },
+      { id: "alvsac", name: "Alveolar lumen", prims: [C(388, 250, 134)], a: [388, 230], l: [400, 48, "m"], f: "Thin-walled air space providing huge surface area (~100x body surface) for O2 and CO2 diffusion." },
+      { id: "surf", name: "Surfactant film", prims: [C(388, 250, 118)], a: [304, 172], l: [30, 195, "s"], f: "Dipalmitoylphosphatidylcholine (DPPC) lipid layer reducing alveolar surface tension to prevent collapse (atelectasis)." },
+      { id: "type1", name: "Type I pneumocyte", prims: [P("M264,296Q304,376 410,382L410,368Q314,362 276,290Z")], a: [326, 356], l: [30, 380, "s"], f: "Extremely thin squamous epithelial cell covering ~95% of alveolar area to keep the diffusion distance minimal." },
+      { id: "type2", name: "Type II pneumocyte", prims: [C(474, 162, 20)], a: [474, 162], l: [580, 52, "m"], f: "Cuboidal septal cell secreting pulmonary surfactant and acting as the stem cell that repairs damaged Type I cells." },
+      { id: "macro", name: "Alveolar macrophage", prims: [E(348, 266, 22, 17, 15)], a: [348, 266], l: [30, 290, "s"], f: "Mobile phagocyte patrolling the alveolar surface to engulf inhaled dust, bacteria, and cellular debris." },
+      { id: "cap", name: "Pulmonary capillary", prims: [P("M558,64Q642,248 564,492L616,492Q698,248 614,64Z")], a: [626, 210], l: [870, 155, "e"], f: "Dense capillary network wrapping the alveolus; brings deoxygenated blood from the right ventricle for gas exchange." },
+      { id: "rbc", name: "Red blood cells", prims: [E(598, 154, 15, 9, -20), E(622, 250, 15, 9, 10), E(610, 348, 15, 9, 25)], a: [622, 250], l: [870, 265, "e"], f: "Erythrocytes take up O2 onto haemoglobin and offload CO2 across the alveolar-capillary barrier in <0.75 seconds." },
+      { id: "respmem", name: "Respiratory membrane", prims: [L("M520,204Q542,250 520,296", 10)], a: [528, 250], l: [870, 375, "e"], f: "Ultra-thin (~0.5 um) gas-exchange barrier: surfactant + Type I epithelium + fused basement membrane + capillary endothelium." }
+    ], pins: [] };
+  }
+  function cellView() {
+    return { id: "cell", subj: "bioc", title: "Eukaryotic animal cell (ultrastructure)", vb: [900, 560], ground: -50, bones: [
+      { id: "pm", name: "Plasma membrane", prims: [E(450, 280, 258, 198)], a: [236, 172], l: [30, 95, "s"], f: "Fluid-mosaic phospholipid bilayer with embedded channels, receptors, and cholesterol controlling selective transport." },
+      { id: "cyto", name: "Cytoplasm (cytosol)", prims: [E(450, 280, 244, 184)], a: [624, 384], l: [870, 445, "e"], f: "Aqueous intracellular gel suspending organelles; site of glycolysis, pentose phosphate pathway, and fatty acid synthesis." },
+      { id: "nuc", name: "Nucleus", prims: [C(410, 266, 76)], a: [368, 204], l: [30, 185, "s"], f: "Double-membrane organelle containing linear chromatin (DNA + histones). Site of DNA replication and mRNA transcription." },
+      { id: "nucleolus", name: "Nucleolus", prims: [C(422, 272, 22)], a: [422, 272], l: [360, 42, "m"], f: "Dense non-membranous region inside the nucleus where ribosomal RNA (rRNA) is transcribed and ribosome subunits assemble." },
+      { id: "rer", name: "Rough ER", prims: [P("M296,240Q260,294 316,356L336,342Q290,292 318,252Z"), P("M264,230Q226,294 286,368L304,356Q252,294 284,242Z")], a: [274, 300], l: [30, 285, "s"], f: "Rough endoplasmic reticulum: ribosome-studded cisternae synthesising secreted, membrane, and lysosomal proteins." },
+      { id: "ser", name: "Smooth ER", prims: [P("M344,366Q378,396 424,378L416,360Q378,374 358,350Z")], a: [384, 380], l: [320, 520, "m"], f: "Smooth endoplasmic reticulum: synthesises lipids and steroid hormones, stores Ca2+ in muscle, and detoxifies drugs in hepatocytes." },
+      { id: "golgi", name: "Golgi apparatus", prims: [P(rr(490, 324, 96, 14, 7)), P(rr(500, 344, 84, 14, 7)), P(rr(512, 364, 68, 13, 6))], a: [544, 350], l: [870, 355, "e"], f: "Stacked cisternae modifying, glycosylating, sorting, and packaging proteins into secretory or lysosomal vesicles." },
+      { id: "mito", name: "Mitochondrion", prims: [E(584, 214, 46, 22, -25), E(490, 146, 40, 18, 12)], a: [584, 214], l: [870, 140, "e"], f: "Powerhouse of the cell: double-membrane organelle carrying the TCA cycle, beta-oxidation, and oxidative phosphorylation (ATP)." },
+      { id: "lyso", name: "Lysosome", prims: [C(596, 302, 22)], a: [596, 302], l: [870, 260, "e"], f: "Acidic vesicle loaded with hydrolytic enzymes (proteases, lipases, nucleases) for intracellular digestion and autophagy." },
+      { id: "centro", name: "Centrosome", prims: [P(rr(506, 232, 26, 12, 3)), P(rr(514, 218, 12, 26, 3))], a: [518, 232], l: [580, 42, "m"], f: "Microtubule-organising centre containing paired centrioles that organise the mitotic spindle poles during cell division." }
+    ], pins: [] };
+  }
+  function virusView() {
+    var spikes = [];
+    for (var i = 0; i < 12; i++) {
+      var th = (2 * Math.PI * i) / 12;
+      var x1 = 450 + 148 * Math.cos(th), y1 = 280 + 148 * Math.sin(th);
+      var x2 = 450 + 188 * Math.cos(th), y2 = 280 + 188 * Math.sin(th);
+      spikes.push(L("M" + f1(x1) + "," + f1(y1) + "L" + f1(x2) + "," + f1(y2), 7), C(x2, y2, 10));
+    }
+    return { id: "virus", subj: "micro", title: "Enveloped virus structure (virion)", vb: [900, 560], ground: -50, bones: [
+      { id: "spikes", name: "Glycoprotein spikes", prims: spikes, a: [638, 280], l: [870, 200, "e"], f: "Viral attachment peplomers (e.g. rabies G protein, influenza HA/NA) that bind host receptors and elicit neutralising antibodies." },
+      { id: "env", name: "Lipid envelope", prims: [C(450, 280, 148)], a: [338, 184], l: [30, 130, "s"], f: "Host-derived phospholipid bilayer acquired by budding. Sensitive to detergents, alcohol, ether, drying, and heat." },
+      { id: "matrix", name: "Matrix protein (M)", prims: [C(450, 280, 122)], a: [344, 240], l: [30, 230, "s"], f: "Structural shell lining the inside of the viral envelope that bridges envelope spikes to the inner nucleocapsid." },
+      { id: "capsid", name: "Nucleocapsid", prims: [P(poly([[386, 204], [514, 204], [556, 280], [514, 356], [386, 356], [344, 280]]))], a: [364, 326], l: [30, 350, "s"], f: "Repeating protein capsomers protecting the viral genome; arranged with icosahedral or helical symmetry." },
+      { id: "genome", name: "Viral genome", prims: [L("M398,274Q424,234 450,274T502,274", 9), L("M402,298Q428,258 454,298T502,298", 9)], a: [450, 274], l: [450, 48, "m"], f: "Either RNA or DNA (never both in a virion), single- or double-stranded, encoding structural proteins and replication enzymes." },
+      { id: "poly", name: "Viral polymerase", prims: [C(474, 322, 16), C(416, 248, 14)], a: [474, 322], l: [870, 340, "e"], f: "Polymerase packaged inside negative-sense RNA viruses (like rabies) or retroviruses (reverse transcriptase) to start host replication." }
+    ], pins: [] };
+  }
+  function antibodyView() {
+    return { id: "antibody", subj: "micro", title: "Immunoglobulin G (IgG antibody) structure", vb: [900, 560], ground: -50, bones: [
+      { id: "heavy", name: "Heavy (H) chains", prims: [L("M426,488L426,282L292,148", 24), L("M474,488L474,282L608,148", 24)], a: [426, 404], l: [30, 420, "s"], f: "Two identical heavy polypeptide chains (~50 kDa each) defining the Ig class (gamma for IgG, mu for IgM, alpha for IgA)." },
+      { id: "light", name: "Light (L) chains", prims: [L("M346,274L244,174", 20), L("M554,274L656,174", 20)], a: [294, 224], l: [30, 240, "s"], f: "Two shorter chains (kappa or lambda, ~25 kDa) covalently linked to the heavy-chain arms; both chains help bind antigen." },
+      { id: "ss", name: "Disulphide bonds", prims: [L("M426,306L474,306", 7), L("M426,336L474,336", 7), L("M312,216L342,248", 6), L("M588,216L558,248", 6)], a: [450, 306], l: [870, 310, "e"], f: "Covalent -S-S- bridges holding the two heavy chains and heavy-light pairs together in a stable Y-shape." },
+      { id: "hinge", name: "Hinge region", prims: [E(450, 286, 42, 16)], a: [450, 286], l: [30, 320, "s"], f: "Flexible proline-rich segment letting the two Fab arms swing independently to bind variably spaced epitopes." },
+      { id: "fc", name: "Constant (Fc) region", prims: [P(rr(406, 356, 88, 138, 10))], a: [450, 430], l: [870, 430, "e"], f: "Crystallisable tail mediating effector functions: complement activation, phagocyte opsonisation (Fc receptors), and colostral transfer." },
+      { id: "var", name: "Variable (VH / VL)", prims: [C(292, 148, 18), C(244, 174, 16), C(608, 148, 18), C(656, 174, 16)], a: [608, 148], l: [870, 120, "e"], f: "Hypervariable N-terminal domains unique to each B-cell clone that create specificity for a single epitope." },
+      { id: "paratope", name: "Antigen-binding (Fab)", prims: [P(poly([[212, 148], [268, 92], [316, 122], [254, 184]])), P(poly([[688, 148], [632, 92], [584, 122], [646, 184]]))], a: [262, 122], l: [30, 100, "s"], f: "Each IgG monomer has two identical antigen-binding pockets (paratopes) formed jointly by VH and VL." }
+    ], pins: [] };
+  }
+  function fasciolaView() {
+    return { id: "fasciola", subj: "para", title: "Adult Fasciola hepatica (liver fluke)", vb: [900, 560], ground: -50, bones: [
+      { id: "teg", name: "Tegument & spines", prims: [P("M450,58L486,104Q566,118 574,230Q572,410 450,504Q328,410 326,230Q334,118 414,104Z")], a: [564, 210], l: [870, 140, "e"], f: "Leaf-shaped dorsoventrally flattened trematode (~2-3 cm) with cephalic cone and backwards-pointing tegument spines." },
+      { id: "vit", name: "Vitelline glands", prims: [L("M348,184Q340,330 426,464", 14), L("M552,184Q560,330 474,464", 14)], a: [348, 330], l: [30, 320, "s"], f: "Extensive lateral yolk glands producing shell material and nutrients for the operculated eggs." },
+      { id: "caeca", name: "Intestinal caeca", prims: [L("M442,102L404,160L388,410", 8), L("M458,102L496,160L512,410", 8)], a: [396, 260], l: [30, 235, "s"], f: "Blind-ending highly branched gut digesting host blood and bile-duct epithelium (no anus)." },
+      { id: "oral", name: "Oral sucker & pharynx", prims: [C(450, 74, 15), E(450, 96, 10, 8)], a: [450, 74], l: [450, 32, "m"], f: "Anterior muscular attachment ring around the mouth at the tip of the cephalic cone." },
+      { id: "ventral", name: "Ventral sucker", prims: [C(450, 134, 19)], a: [450, 134], l: [30, 130, "s"], f: "Strong cup-like holdfast sucker (acetabulum) behind the cephalic cone anchoring the fluke inside host bile ducts." },
+      { id: "cirrus", name: "Genital pore & cirrus", prims: [E(450, 108, 12, 7)], a: [450, 108], l: [870, 75, "e"], f: "Located just anterior to the ventral sucker; Fasciola is hermaphroditic." },
+      { id: "uterus", name: "Coiled uterus", prims: [P("M420,162Q480,176 426,204Q482,226 436,246L460,246Q498,218 440,192Q488,168 450,154Z")], a: [452, 200], l: [870, 240, "e"], f: "Coiled tube behind the ventral sucker packed with golden-brown operculated eggs." },
+      { id: "ovary", name: "Branched ovary", prims: [L("M486,258L524,248M504,254L514,282", 8)], a: [514, 266], l: [870, 325, "e"], f: "Single dendritic (branched) ovary lying anterior to the testes on one side." },
+      { id: "testes", name: "Branched testes", prims: [P("M404,286Q450,270 496,304Q494,352 450,356Q406,352 404,286Z"), P("M406,368Q450,356 494,388Q492,438 450,444Q408,438 406,368Z")], a: [450, 404], l: [30, 430, "s"], f: "Tandem anterior and posterior dendritic testes occupying the central middle third of the fluke body." }
+    ], pins: [] };
+  }
+  function tickView() {
+    var legs = [
+      L("M374,174L282,118L228,74", 10), L("M362,228L252,208L190,174", 10),
+      L("M362,292L252,306L186,352", 10), L("M376,352L276,408L216,472", 10),
+      L("M526,174L618,118L672,74", 10), L("M538,228L648,208L710,174", 10),
+      L("M538,292L648,306L714,352", 10), L("M524,352L624,408L684,472", 10)
+    ];
+    return { id: "tick", subj: "para", title: "Hard tick (Ixodid) morphology (dorsal view)", vb: [900, 560], ground: -50, bones: [
+      { id: "body", name: "Alloscutum", prims: [E(450, 304, 118, 162)], a: [450, 380], l: [30, 430, "s"], f: "Elastic leathery posterior body in female hard ticks that expands massively during blood engorgement." },
+      { id: "scutum", name: "Scutum (shield)", prims: [P("M376,162Q450,144 524,162Q538,248 450,276Q362,248 376,162Z")], a: [450, 212], l: [870, 210, "e"], f: "Hard chitinous dorsal shield. Covers only the anterior third in females (allowing expansion) and the entire dorsum in males." },
+      { id: "eyes", name: "Scutal eyes", prims: [C(374, 200, 8), C(526, 200, 8)], a: [526, 200], l: [870, 125, "e"], f: "Present on the lateral edges of the scutum in Rhipicephalus, Hyalomma, and Amblyomma; absent in Ixodes and Haemaphysalis." },
+      { id: "festoons", name: "Festoons", prims: [C(392, 452, 10), C(416, 462, 10), C(450, 466, 10), C(484, 462, 10), C(508, 452, 10)], a: [450, 466], l: [450, 526, "m"], f: "Uniform rectangular notches along the posterior body edge seen in Rhipicephalus, Dermacentor, and Amblyomma (absent in Boophilus/Ixodes)." },
+      { id: "basis", name: "Basis capituli", prims: [P(poly([[406, 118], [494, 118], [486, 152], [414, 152]]))], a: [414, 134], l: [30, 120, "s"], f: "Hexagonal, rectangular, or triangular base of the mouthparts; its dorsal shape helps identify hard tick genera." },
+      { id: "palps", name: "Palps (pedipalps)", prims: [L("M414,118L398,66", 12), L("M486,118L502,66", 12)], a: [400, 76], l: [30, 56, "s"], f: "Four-segmented sensory feelers flanking the piercing mouthparts (long in Hyalomma/Ixodes, short in Rhipicephalus)." },
+      { id: "hypo", name: "Hypostome & chelicerae", prims: [P(rr(440, 56, 20, 64, 8))], a: [450, 70], l: [635, 42, "m"], f: "Cutting chelicerae pierce skin while the barbed hypostome anchors the tick tightly and feeds blood (transmitting Babesia, Theileria, Anaplasma)." },
+      { id: "legs", name: "4 pairs of legs", prims: legs, a: [648, 306], l: [870, 345, "e"], f: "Adults and nymphs possess 4 pairs of 6-segmented legs; newly hatched larvae (seed ticks) have only 3 pairs." }
+    ], pins: [] };
+  }
+  function spermView() {
+    return { id: "sperm", subj: "gyn", title: "Bull spermatozoon (structure)", vb: [900, 560], ground: -50, bones: [
+      { id: "head", name: "Head & nucleus", prims: [E(198, 280, 92, 54)], a: [198, 280], l: [200, 105, "m"], f: "Paddle-shaped head packed with tightly condensed protamine-bound haploid paternal DNA (X or Y chromosome)." },
+      { id: "acrosome", name: "Acrosomal cap", prims: [P("M106,280Q110,224 202,226L202,334Q110,336 106,280Z")], a: [132, 260], l: [30, 185, "s"], f: "Golgi-derived enzyme cap holding hyaluronidase and acrosin released during the acrosome reaction to penetrate the oocyte zona pellucida." },
+      { id: "postac", name: "Post-acrosomal cap", prims: [P("M202,226Q268,232 288,280Q268,328 202,334Z")], a: [244, 306], l: [30, 390, "s"], f: "Plasma membrane region at the back of the head that fuses directly with the oocyte membrane at fertilisation." },
+      { id: "neck", name: "Neck (centriole)", prims: [P(rr(288, 264, 24, 32, 6))], a: [300, 268], l: [300, 440, "m"], f: "Flexible connecting piece anchoring the head to the flagellum and contributing the proximal centriole for first zygotic cleavage." },
+      { id: "midpiece", name: "Midpiece", prims: [P(rr(312, 262, 166, 36, 10))], a: [396, 280], l: [410, 105, "m"], f: "Helical mitochondrial sheath generating ATP via oxidative phosphorylation and glycolysis to power flagellar motility." },
+      { id: "annulus", name: "Annulus", prims: [L("M478,256L478,304", 10)], a: [478, 260], l: [520, 435, "m"], f: "Jensen's ring: dense fibrous ring separating the midpiece from the principal piece and holding mitochondria in place." },
+      { id: "principal", name: "Principal piece", prims: [L("M482,280L726,280", 13)], a: [610, 280], l: [635, 105, "m"], f: "Longest segment of the flagellum surrounded by a fibrous sheath around the 9+2 microtubule axoneme." },
+      { id: "endpiece", name: "End piece", prims: [L("M726,280L838,280", 6)], a: [792, 280], l: [870, 370, "e"], f: "Terminal naked axoneme (9 outer doublets + 2 central singlet microtubules driven by dynein ATPase) producing whip-like propulsion." }
+    ], pins: [] };
+  }
+  function udderView() {
+    return { id: "udder", subj: "lpm", title: "Bovine udder quarter and teat (sagittal view)", vb: [900, 560], ground: -50, bones: [
+      { id: "quarter", name: "Mammary quarter", prims: [P("M240,80L660,80Q676,304 510,360L480,366L420,366L390,360Q224,304 240,80Z")], a: [630, 180], l: [870, 130, "e"], f: "Cow udder has four anatomically separate quarters, each draining independently; rear quarters normally yield ~60% of milk." },
+      { id: "lig", name: "Suspensory ligaments", prims: [L("M246,84Q250,248 334,322", 10), L("M654,84Q650,248 566,322", 10)], a: [256, 200], l: [30, 145, "s"], f: "Elastic median ligament (forming the intermammary groove) and fibrous lateral ligaments support the heavy udder." },
+      { id: "alveoli", name: "Secretory alveoli", prims: [C(350, 148, 22), C(400, 134, 22), C(450, 148, 22), C(500, 134, 22), C(550, 148, 22)], a: [400, 134], l: [450, 42, "m"], f: "Grapelike clusters of lactocytes synthesising milk, wrapped by basket-like myoepithelial cells that contract under oxytocin." },
+      { id: "ducts", name: "Lactiferous ducts", prims: [L("M350,170L424,254", 8), L("M450,170L450,254", 8), L("M550,170L476,254", 8)], a: [386, 212], l: [30, 225, "s"], f: "Branching collecting channels carrying milk down from the secretory lobules into the gland cistern." },
+      { id: "gcistern", name: "Gland cistern", prims: [P("M386,254L514,254Q510,336 474,352L426,352Q390,336 386,254Z")], a: [420, 304], l: [30, 305, "s"], f: "Lactiferous sinus holding ~200-400 mL of milk above the teat; site where intramammary infusions distribute during mastitis treatment." },
+      { id: "annular", name: "Annular fold", prims: [L("M416,354L436,354", 8), L("M464,354L484,354", 8)], a: [484, 354], l: [870, 265, "e"], f: "Circular mucosal ridge marking the junction between the gland cistern above and the teat cistern below." },
+      { id: "tcistern", name: "Teat cistern", prims: [P(rr(424, 360, 52, 102, 12))], a: [450, 412], l: [30, 415, "s"], f: "Tubular cavity inside the teat holding milk ready for milking or suckling." },
+      { id: "rosette", name: "Furstenberg's rosette", prims: [E(450, 464, 24, 9)], a: [450, 464], l: [870, 375, "e"], f: "Radiating folds of mucosa at the upper end of the streak canal rich in leukocytes acting as an innate immune barrier against mastitis." },
+      { id: "canal", name: "Teat canal & sphincter", prims: [L("M450,472L450,516", 11)], a: [450, 496], l: [870, 470, "e"], f: "Streak canal (~8-12 mm long) lined with keratin and closed by smooth muscle sphincter between milkings to block bacteria." }
+    ], pins: [] };
+  }
+  EXTRA.push(heartView, nephronView, cowTractView, skullView, eyeView, equineFootView, synapseView, sarcomereView, alveolusView, cellView, virusView, antibodyView, fasciolaView, tickView, spermView, udderView);
 
   /* ================= ENGINE ================= */
-  var VIEWS = {}, VORDER = ["whole", "fore", "hind"], FLOWSET = {}, root, st = { v: "whole", mode: "learn", pins: true, sel: null, test: null };
+  var VIEWS = {}, VORDER = ["whole", "fore", "hind"], root, st = { v: "whole", mode: "learn", pins: true, sel: null, test: null };
   function views() {
     if (!VIEWS.whole) {
       VIEWS.whole = whole(); VIEWS.fore = fore(); VIEWS.hind = hind(); ["whole", "fore", "hind"].forEach(function (k) { VIEWS[k].subj = "anat"; });
       EXTRA.forEach(function (fn) { var v = fn(); VIEWS[v.id] = v; VORDER.push(v.id); });
-      loadFlows().forEach(function (d) { DEFS[d.id] = d; var v = flowView(d); VIEWS[v.id] = v; VORDER.push(v.id); });
     }
     return VIEWS;
   }
-  var NARROW = {}, DEFS = {};
-  /* Reads diagrams-data.js. A bad entry is skipped with a console message instead of breaking the page. */
-  function loadFlows() {
-    var src = window.VETNET_DIAGRAMS, ok = [], seen = {};
-    if (!src || !src.length) { try { console.warn("VetNet diagrams: diagrams-data.js is missing or has a typo."); } catch (x) {} return ok; }
-    src.forEach(function (d, i) {
-      var why = !d || !d.id ? "no id" : seen[d.id] || VIEWS[d.id] ? "duplicate id" : !d.title ? "no title" : !d.nodes || d.nodes.length < 1 ? "no nodes" : "";
-      if (!why) for (var k = 0; k < d.nodes.length; k++) if (!d.nodes[k] || !d.nodes[k][0] || !d.nodes[k][1]) { why = "box " + (k + 1) + " needs a title and an explanation"; break; }
-      if (why) { try { console.warn("VetNet diagrams: skipped entry " + (i + 1) + " (" + (d && d.id) + "): " + why); } catch (x) {} return; }
-      seen[d.id] = 1;
-      ok.push({ id: d.id, subj: d.subj || "other", title: d.title, note: d.note, nodes: d.nodes.map(function (n) { return [String(n[0]), String(n[1]), String(n[2] || ("Tap: " + n[0]))]; }), layout: d.layout === "cycle" ? "cycle" : "snake", cols: d.cols, plain: d.layout === "list" });
-    });
-    return ok;
-  }
   function narrow() { return window.innerWidth < 700; }
-  function V(id) { var v = views()[id]; if (v.kind === "flow" && narrow()) { if (!NARROW[id]) { var d = DEFS[id]; NARROW[id] = flowView({ id: d.id, subj: d.subj, title: d.title, note: d.note, nodes: d.nodes, layout: "snake", cols: 2, plain: d.plain }); } return NARROW[id]; } return v; }
-  function wrap(s, n) { var w = s.split(" "), out = [], cur = ""; w.forEach(function (x) { if ((cur + " " + x).trim().length > n && cur) { out.push(cur); cur = x; } else cur = (cur + " " + x).trim(); }); if (cur) out.push(cur); return out; }
-  function flowView(d) {
-    var W = 196, H = 70, GX = 64, GY = 58, M = 24, n = d.nodes.length, pos = [], vw, vh, i;
-    if (d.layout === "cycle") {
-      vw = 900; vh = n > 6 ? 640 : 600;
-      var rx = (vw - W) / 2 - M, ry = (vh - H) / 2 - M;
-      for (i = 0; i < n; i++) { var th = 2 * Math.PI * i / n; pos.push([vw / 2 + rx * Math.sin(th) - W / 2, vh / 2 - ry * Math.cos(th) - H / 2]); }
-    } else {
-      var cols = Math.min(d.cols || 4, n), rows = Math.ceil(n / cols);
-      vw = cols * W + (cols - 1) * GX + 2 * M; vh = rows * H + (rows - 1) * GY + 2 * M;
-      for (i = 0; i < n; i++) { var r = Math.floor(i / cols), c = i % cols; if (r % 2 && !d.plain) c = cols - 1 - c; pos.push([M + c * (W + GX), M + r * (H + GY)]); }
-    }
-    var arrows = "";
-    function arrow(a, b) {
-      var ax = a[0] + W / 2, ay = a[1] + H / 2, bx = b[0] + W / 2, by = b[1] + H / 2, dx = bx - ax, dy = by - ay;
-      var tx = dx ? (W / 2 + 7) / Math.abs(dx) : 9, ty = dy ? (H / 2 + 7) / Math.abs(dy) : 9, t = Math.min(tx, ty);
-      arrows += '<path class="skAr" d="M' + f1(ax + dx * t) + "," + f1(ay + dy * t) + "L" + f1(bx - dx * t) + "," + f1(by - dy * t) + '" marker-end="url(#skHead)"/>';
-    }
-    if (!d.plain) { for (i = 0; i < n - 1; i++) arrow(pos[i], pos[i + 1]); if (d.layout === "cycle") arrow(pos[n - 1], pos[0]); }
-    var bones = d.nodes.map(function (nd, k) {
-      return { id: "n" + k, name: nd[0], f: nd[1], q: nd[2], prims: [P(rr(pos[k][0], pos[k][1], W, H, 14))], node: { x: pos[k][0], y: pos[k][1], w: W, h: H, i: k + 1, lines: wrap(nd[0], 26) } };
-    });
-    return { id: d.id, subj: d.subj, title: d.title, kind: "flow", vb: [vw, vh], bones: bones, pins: [], arrows: arrows, note: d.note, ground: -50, plain: !!d.plain };
-  }
+  function V(id) { return views()[id]; }
   function prim(p, pass) {
     if (p.t === "l") return '<path class="' + pass + ' ln" d="' + p.d + '" ' + 'style="stroke-width:' + (pass === "o" ? p.w + 3.4 : p.w) + 'px"' + "/>";
     if (p.t === "c") return '<circle class="' + pass + '" cx="' + f1(p.x) + '" cy="' + f1(p.y) + '" r="' + f1(p.r) + '"/>';
@@ -311,20 +456,15 @@ function bezAng(p0, p1, p2, t) { var dx = 2 * (1 - t) * (p1[0] - p0[0]) + 2 * t 
         labels += '<g class="skLb" data-b="' + b.id + '"><path class="skLd" d="M' + f1(an === "start" ? lx + b.name.length * 6.6 + 4 : (an === "end" ? lx - b.name.length * 6.6 - 4 : lx)) + "," + (an === "middle" ? (ly < 200 ? ly + 6 : ly - 14) : ly - 4) + "L" + f1(tx) + "," + f1(ty) + '"/><circle class="skLp" cx="' + f1(tx) + '" cy="' + f1(ty) + '" r="2.6"/><text x="' + lx + '" y="' + ly + '" text-anchor="' + an + '">' + esc(b.name) + "</text></g>";
       }
     });
-    var ft = "";
-    if (v.kind === "flow" && st.mode !== "clean") v.bones.forEach(function (b) {
-      var nd = b.node, ty = nd.y + nd.h / 2 - (nd.lines.length - 1) * 8.5 + 5;
-      ft += '<g class="skNt" data-b="' + b.id + '">' + (v.plain ? "" : '<circle cx="' + (nd.x + 2) + '" cy="' + (nd.y + 2) + '" r="11"/><text class="skNn" x="' + (nd.x + 2) + '" y="' + (nd.y + 6) + '" text-anchor="middle">' + nd.i + "</text>") + nd.lines.map(function (ln, j) { return '<text x="' + (nd.x + nd.w / 2) + '" y="' + (ty + j * 17) + '" text-anchor="middle">' + esc(ln) + "</text>"; }).join("") + "</g>";
-    });
     if (st.pins && st.mode !== "test") v.pins.forEach(function (p, i) { pins += '<g class="skPin" data-p="' + i + '" tabindex="0" role="button" aria-label="Landmark: ' + esc(p.n) + '"><circle cx="' + p.x + '" cy="' + p.y + '" r="8"/><path d="M' + (p.x - 3.5) + "," + p.y + "h7M" + p.x + "," + (p.y - 3.5) + 'v7"/></g>'; });
-    return '<svg class="skSvg" viewBox="0 0 ' + v.vb[0] + " " + v.vb[1] + '" role="img" aria-label="' + esc(v.title) + '"><defs><marker id="skHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="skAh"/></marker></defs>' + (v.ground > 0 ? '<line class="skGr" x1="10" x2="' + (v.vb[0] - 10) + '" y1="' + (v.ground + 4) + '" y2="' + (v.ground + 4) + '"/>' : "") + (v.arrows || "") + o + ft + labels + pins + "</svg>";
+    return '<svg class="skSvg" viewBox="0 0 ' + v.vb[0] + " " + v.vb[1] + '" role="img" aria-label="' + esc(v.title) + '">' + (v.ground > 0 ? '<line class="skGr" x1="10" x2="' + (v.vb[0] - 10) + '" y1="' + (v.ground + 4) + '" y2="' + (v.ground + 4) + '"/>' : "") + o + labels + pins + "</svg>";
   }
   function card() {
     var v = V(st.v);
     if (st.mode === "test") return testCard(v);
     if (st.sel && st.sel.p != null) { var p = v.pins[st.sel.p]; return '<div class="skInfo"><span class="skTag">Palpable landmark</span><h3>' + esc(p.n) + "</h3><p>" + esc(p.h) + "</p></div>"; }
     if (st.sel && st.sel.b) { var b = bone(v, st.sel.b); return '<div class="skInfo"><span class="skTag">' + esc(v.title) + "</span><h3>" + esc(b.name) + "</h3><p>" + esc(b.f) + "</p></div>"; }
-    return '<div class="skInfo"><p class="meta">Tap any ' + (v.kind === "flow" ? "box" : "part") + " to read about it." + (v.pins.length && st.pins ? " The ringed + marks are landmarks you can feel on a live dog." : "") + (v.note ? " " + esc(v.note) : "") + "</p></div>";
+    return '<div class="skInfo"><p class="meta">Tap any part to read about it.' + (v.pins.length && st.pins ? " The ringed + marks are landmarks you can feel on a live dog." : "") + (v.note ? " " + esc(v.note) : "") + "</p></div>";
   }
   function bone(v, id) { for (var i = 0; i < v.bones.length; i++) if (v.bones[i].id === id) return v.bones[i]; }
 
@@ -340,7 +480,7 @@ function bezAng(p0, p1, p2, t) { var dx = 2 * (1 - t) * (p1[0] - p0[0]) + 2 * t 
     }
     var b = bone(v, t.ids[t.i]);
     return '<div class="skInfo"><span class="skTag">Question ' + (t.i + 1) + " of " + t.ids.length + " &middot; score " + t.score + "</span><h3>Tap the " + esc(b.name) + "</h3>" +
-      (t.lock ? "<p>" + (t.lock.ok ? "Correct." : "Not quite. That was the " + esc(bone(v, t.lock.pick).name) + ". The " + esc(b.name) + " is highlighted.") + " " + esc(b.f) + '</p><div class="row"><button class="btn" type="button" data-act="next">' + (t.i + 1 < t.ids.length ? "Next" : "See result") + "</button></div>" : '<p class="meta">' + (v.kind === "flow" ? "Tap the matching box." : "Labels are hidden. Tap the part in the picture.") + "</p>") + "</div>";
+      (t.lock ? "<p>" + (t.lock.ok ? "Correct." : "Not quite. That was the " + esc(bone(v, t.lock.pick).name) + ". The " + esc(b.name) + " is highlighted.") + " " + esc(b.f) + '</p><div class="row"><button class="btn" type="button" data-act="next">' + (t.i + 1 < t.ids.length ? "Next" : "See result") + "</button></div>" : '<p class="meta">Labels are hidden. Tap the part in the picture.</p>') + "</div>";
   }
 
   /* ----- render ----- */
